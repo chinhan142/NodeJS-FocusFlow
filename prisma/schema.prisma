@@ -13,3 +13,40 @@ datasource db {
 }
 
 // Creating model for each entity of the DB
+model User {
+  // @id: the primary key
+  // @default: default -> uuid(): auto generate the id for the user
+
+  userId   String @id @default(uuid())
+  username String
+  password String
+  email    String @unique
+  tasks    Task[]
+}
+
+model Task {
+  taskId        String        @id @default(uuid())
+  taskName      String
+  description   String? // ? is for the optional fields
+  createdAt     DateTime      @default(now())
+  createdBy     String // scalar fields for generating the FK
+  priorityLevel priorityLevel
+  status        status
+  progressLevel Int?
+
+  // adding relationships
+  user User @relation(fields: [createdBy], references: [userId])
+}
+
+// using enum for easier control
+enum priorityLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum status {
+  UPCOMING
+  ONGOING
+  FINISHED
+}
