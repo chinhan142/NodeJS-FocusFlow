@@ -1,5 +1,8 @@
 const register = async (req, res) => {
   console.log("Register is running");
+  res.status(200).json({
+    message: "Register are running!",
+  });
 };
 
 const login = async (req, res) => {
